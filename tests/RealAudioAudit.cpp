@@ -265,7 +265,7 @@ int main (int argc, char** argv)
 {
     try
     {
-        if (argc < 2) throw std::runtime_error ("Usage: RealAudioAudit input.wav [processed-output.wav]");
+        if (argc < 2) throw std::runtime_error ("Usage: RealAudioAudit input.wav [processed-output.wav [sample-rate [block-size]]]");
         const auto input = readPcm16Wav (argv[1]);
         std::printf ("Input PCM16 %d Hz, %d channel(s), %.3f s, %zu frames\n", input.sampleRate, input.channels,
                      (double) input.samples.size() / input.sampleRate, input.samples.size());
@@ -293,12 +293,16 @@ int main (int argc, char** argv)
         if (! keyEstimate.reliable)
             std::printf ("WARNING: key is uncertain; DSP run uses the best candidate only for a test: root=%d scale=%d.\n", key, scale);
 
+        const int sampleRateFilter = argc > 3 ? std::atoi (argv[3]) : 0;
+        const int blockSizeFilter = argc > 4 ? std::atoi (argv[4]) : 0;
         for (const int sampleRate : { 44100, 48000, 96000 })
         {
+            if (sampleRateFilter != 0 && sampleRate != sampleRateFilter) continue;
             const auto converted = resample (input, sampleRate);
             for (const int blockSize : { 64, 128, 256, 512, 1024 })
             {
-                const bool save = argv[2] != nullptr && sampleRate == input.sampleRate && blockSize == 512;
+                if (blockSizeFilter != 0 && blockSize != blockSizeFilter) continue;
+                const bool save = argc > 2 && sampleRate == input.sampleRate && blockSize == 512;
                 run (converted, sampleRate, blockSize, key, scale, save ? argv[2] : nullptr);
             }
         }

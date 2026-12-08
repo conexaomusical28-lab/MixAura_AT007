@@ -88,7 +88,12 @@ void TuneEngine::process (float* const* channelData, int numChannels, int numSam
         mixSm += (mix - mixSm) * gainCoeff;
 
         float mono = 0.0f;
-        for (int ch = 0; ch < chans; ++ch) mono += channelData[ch][i];
+        for (int ch = 0; ch < chans; ++ch)
+        {
+            auto& sample = channelData[ch][i];
+            if (! std::isfinite (sample)) sample = 0.0f;
+            mono += sample;
+        }
         mono *= invCh * inGainSm;
 
         if (detector.pushSample (mono))

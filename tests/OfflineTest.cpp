@@ -4,6 +4,7 @@
 #include <vector>
 #include <cmath>
 #include <algorithm>
+#include <limits>
 
 using namespace aura;
 
@@ -118,6 +119,30 @@ int main()
         TuneSettings flex = cmaj; flex.flexTune = 1.0f;
         run ("Flex 100% near note 222Hz -> ~A3", sr, 222, flex, 221.7); // 15c off -> 30% kept
         run ("Flex 100% far bend 233Hz kept", sr, 233.08, flex, 233.08);
+    }
+
+    {
+        const double sr = 44100.0;
+        TuneEngine engine;
+        engine.prepare (sr, 2);
+        TuneSettings settings;
+        engine.setSettings (settings);
+        auto left = makeVoice (sr, 220.0, 0.5, 0.0);
+        auto right = left;
+        left[6000] = std::numeric_limits<float>::quiet_NaN();
+        right[9000] = std::numeric_limits<float>::infinity();
+        left[12000] = -std::numeric_limits<float>::infinity();
+        for (size_t offset = 0; offset < left.size(); offset += 64)
+        {
+            const int n = (int) std::min<size_t> (64, left.size() - offset);
+            float* channels[] = { left.data() + offset, right.data() + offset };
+            engine.process (channels, 2, n);
+        }
+        bool finite = true;
+        for (size_t i = 0; i < left.size(); ++i)
+            finite = finite && std::isfinite (left[i]) && std::isfinite (right[i]);
+        if (! finite) ++failures;
+        std::printf ("[%s] Non-finite input samples are contained\n", finite ? "PASS" : "FAIL");
     }
 
     // continuity: 30 ms gap inside a phrase must not cut the voice after it

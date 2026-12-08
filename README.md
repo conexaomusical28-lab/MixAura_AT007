@@ -15,7 +15,7 @@ Real-time vocal pitch correction plugin (VST3, Windows x64) — C++17, JUCE 8, C
 
 ## DSP
 `Source/PitchDetection` (YIN) → `Source/PitchCorrection` (scale quantizer, corrector, TD-PSOLA shifter that preserves timbre) → `Source/DSP/TuneEngine`.
-Latency ≈ 27 ms, reported to the host. Offline tests: `tests/OfflineTest.cpp` (37 checks).
+Latency ≈ 41 ms, reported to the host. The editor opens at 800 × 500 px (16:10) and can be resized proportionally. Offline tests: `tests/OfflineTest.cpp` and `tests/AudioQualityTest.cpp`.
 
 ## Build (Windows 10/11)
 Requires Visual Studio 2022 (Desktop C++), CMake ≥ 3.22, Git.

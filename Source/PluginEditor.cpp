@@ -4,12 +4,12 @@ using namespace juce;
 
 namespace
 {
-constexpr float baseW = 1240.0f, baseH = 900.0f;
+constexpr float baseW = 800.0f, baseH = 500.0f;
 
 String keyName (int key, int scale) { return noteNames()[key] + (scale == 2 ? " menor" : " Maior"); }
 String noteWithOctave (int midi) { return midi < 0 ? String ("--") : noteNames()[midi % 12] + String (midi / 12 - 1); }
 
-const char* rootLabels[12] = { "C", "C# / Db", "D", "D# / Eb", "E", "F", "F# / Gb", "G", "G# / Ab", "A", "A# / Bb", "B" };
+const char* rootLabels[12] = { "C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B" };
 
 struct Preset
 {
@@ -105,15 +105,19 @@ AutoTune007Editor::AutoTune007Editor (AutoTune007Processor& p) : AudioProcessorE
 
     // ---- bottom: range, reference, root, scale, auto key
     makeLabel (hdrRange, "VOCAL RANGE", true);
+    const char* rangeLabels[] = { "Bass", "Baritone", "Tenor", "Alto", "Mezzo", "Soprano", "Generic" };
     for (int i = 0; i < rangeNames().size(); ++i)
     {
-        auto* b = rangeButtons.add (new TextButton (rangeNames()[i]));
+        auto* b = rangeButtons.add (new TextButton (rangeLabels[i]));
         b->setClickingTogglesState (false);
         b->onClick = [this, i] { setParam (ParamIDs::range, (float) i); };
         addAndMakeVisible (b);
     }
     makeLabel (hdrRef, "REFERENCE", true);
     setupKnob (a4, "A4", ParamIDs::a4);
+    a4.slider.setSliderStyle (Slider::LinearHorizontal);
+    a4.slider.setTextBoxStyle (Slider::TextBoxBelow, false, 72, 16);
+    a4.label.setVisible (false);
     a4.slider.setDoubleClickReturnValue (true, 440.0);
 
     makeLabel (hdrRoot, "ROOT", true);
@@ -155,11 +159,11 @@ AutoTune007Editor::AutoTune007Editor (AutoTune007Processor& p) : AudioProcessorE
 
     for (auto* k : { &formant, &inGain, &outGain }) k->slider.setDoubleClickReturnValue (true, 0.0);
 
-    // Compact, host-friendly default size for FL Studio; keep the original aspect ratio.
+    // Keep a compact 16:10 layout while allowing proportional resizing in the host.
     setResizable (true, true);
-    setResizeLimits ((int) (baseW * 0.70f), (int) (baseH * 0.70f), (int) baseW, (int) baseH);
+    setResizeLimits (720, 450, 1280, 800);
     if (auto* c = getConstrainer()) c->setFixedAspectRatio (baseW / baseH);
-    setSize (992, 720);
+    setSize ((int) baseW, (int) baseH);
     startTimerHz (30);
 }
 
@@ -193,7 +197,7 @@ void AutoTune007Editor::setupKnob (Knob& k, const String& title, const char* par
 {
     auto& s = k.slider;
     s.setSliderStyle (Slider::RotaryHorizontalVerticalDrag);
-    s.setTextBoxStyle (Slider::TextBoxBelow, false, small ? 70 : 90, 20);
+    s.setTextBoxStyle (Slider::TextBoxBelow, false, small ? 56 : 76, 18);
     s.setRotaryParameters (MathConstants<float>::pi * 1.25f, MathConstants<float>::pi * 2.75f, true);
     addAndMakeVisible (s);
     k.label.setText (title, dontSendNotification);
@@ -358,9 +362,9 @@ void AutoTune007Editor::paint (Graphics& g)
 
     const float s = getWidth() / baseW;
     g.setColour (AuraColours::panel);
-    g.fillRect (Rectangle<float> (0, 0, b.getWidth(), 76 * s));
+    g.fillRect (Rectangle<float> (0, 0, b.getWidth(), 52 * s));
     g.setColour (AuraColours::neon.withAlpha (0.4f));
-    g.fillRect (Rectangle<float> (0, 76 * s - 1.5f, b.getWidth(), 1.5f));
+    g.fillRect (Rectangle<float> (0, 52 * s - 1.0f, b.getWidth(), 1.0f));
 
     for (auto r : panels)
     {
@@ -372,17 +376,17 @@ void AutoTune007Editor::paint (Graphics& g)
 
     // logo
     Path m;
-    const float lx = 18 * s, ly = 16 * s, lw = 52 * s, lh = 42 * s;
+    const float lx = 10 * s, ly = 12 * s, lw = 28 * s, lh = 26 * s;
     m.startNewSubPath (lx, ly + lh); m.lineTo (lx + lw * 0.22f, ly); m.lineTo (lx + lw * 0.5f, ly + lh * 0.6f);
     m.lineTo (lx + lw * 0.78f, ly); m.lineTo (lx + lw, ly + lh);
     g.setGradientFill (ColourGradient (AuraColours::neonLight, lx, ly, AuraColours::neon, lx + lw, ly + lh, false));
-    g.strokePath (m, PathStrokeType (7.0f * s, PathStrokeType::mitered, PathStrokeType::square));
+    g.strokePath (m, PathStrokeType (3.5f * s, PathStrokeType::mitered, PathStrokeType::square));
 
-    g.setFont (Font (FontOptions (25.0f * s, Font::bold)));
+    g.setFont (Font (FontOptions (14.0f * s, Font::bold)));
     g.setColour (AuraColours::text);
-    g.drawText ("MIX AURA", Rectangle<float> (82 * s, 10 * s, 220 * s, 28 * s), Justification::centredLeft);
+    g.drawText ("MIX AURA", Rectangle<float> (44 * s, 7 * s, 132 * s, 18 * s), Justification::centredLeft);
     g.setColour (AuraColours::neonLight);
-    g.drawText ("AUTO TUNE", Rectangle<float> (82 * s, 36 * s, 220 * s, 28 * s), Justification::centredLeft);
+    g.drawText ("AUTO TUNE", Rectangle<float> (44 * s, 24 * s, 132 * s, 18 * s), Justification::centredLeft);
 }
 
 void AutoTune007Editor::resized()
@@ -392,93 +396,96 @@ void AutoTune007Editor::resized()
     auto I = [&R] (float x, float y, float w, float h) { return R (x, y, w, h).toNearestInt(); };
     auto knob = [&I] (Knob& k, float x, float y, float w, float h)
     {
-        k.label.setBounds (I (x, y, w, 16));
-        k.slider.setBounds (I (x + (w - h * 0.85f) * 0.5f, y + 16, h * 0.85f, h - 16));
+        k.label.setBounds (I (x, y, w, 14));
+        const float sliderW = jmin (w, h * 1.25f);
+        k.slider.setBounds (I (x + (w - sliderW) * 0.5f, y + 14, sliderW, h - 14));
     };
 
     panels.clear();
 
-    // ---- top bar (0..76)
-    prevPreset.setBounds (I (300, 20, 36, 36));
-    presetBox.setBounds (I (340, 20, 270, 36));
-    nextPreset.setBounds (I (614, 20, 36, 36));
-    knob (inGain, 670, 2, 120, 74);
-    knob (outGain, 800, 2, 120, 74);
-    statusLabel.setBounds (I (930, 6, 290, 16));
-    bypassButton.setBounds (I (1090, 26, 132, 34));
+    // ---- header: branding, preset navigation, gains, status and bypass
+    prevPreset.setBounds (I (182, 11, 26, 28));
+    presetBox.setBounds (I (210, 11, 236, 28));
+    nextPreset.setBounds (I (448, 11, 26, 28));
+    knob (inGain, 478, 1, 66, 49);
+    knob (outGain, 544, 1, 66, 49);
+    statusLabel.setBounds (I (614, 4, 180, 14));
+    bypassButton.setBounds (I (682, 22, 110, 25));
 
-    // ---- left: correction (12..312, 88..612)
-    panels.add (R (12, 88, 300, 524));
-    hdrCorrection.setBounds (I (24, 94, 200, 20));
-    knob (speed, 18, 120, 144, 150);      knob (transition, 162, 120, 144, 150);
-    knob (tolCents, 18, 282, 144, 150);   knob (tolTime, 162, 282, 144, 150);
-    vibratoButton.setBounds (I (28, 450, 268, 32));
-    vibDepth.label.setBounds (I (28, 496, 268, 16));
-    vibDepth.slider.setBounds (I (24, 516, 276, 30));
+    // ---- correction controls
+    panels.add (R (8, 56, 208, 250));
+    hdrCorrection.setBounds (I (16, 59, 190, 16));
+    knob (speed, 13, 78, 98, 76);          knob (transition, 113, 78, 98, 76);
+    knob (tolCents, 13, 155, 98, 76);      knob (tolTime, 113, 155, 98, 76);
+    vibratoButton.setBounds (I (16, 234, 192, 24));
+    vibDepth.label.setBounds (I (16, 261, 192, 14));
+    vibDepth.slider.setBounds (I (16, 275, 192, 24));
 
-    // ---- centre: readouts + graph (322..918)
-    panels.add (R (322, 88, 596, 524));
-    const float cx = 332, cw = 576;
-    lblIn.setBounds (I (cx, 96, 110, 18));          valIn.setBounds (I (cx, 116, 110, 30));
-    lblNote.setBounds (I (cx + 130, 96, 170, 18));  valNote.setBounds (I (cx + 130, 112, 170, 54));
-    lblCents.setBounds (I (cx + 310, 96, 130, 18)); valCents.setBounds (I (cx + 310, 116, 130, 36));
-    lblOut.setBounds (I (cx + cw - 110, 96, 110, 18)); valOut.setBounds (I (cx + cw - 110, 116, 110, 30));
-    valNote.setFont (Font (FontOptions (46.0f * s, Font::bold)));
-    valCents.setFont (Font (FontOptions (30.0f * s, Font::bold)));
-    valIn.setFont (Font (FontOptions (18.0f * s, Font::bold)));
-    valOut.setFont (Font (FontOptions (18.0f * s, Font::bold)));
-    inMeter.setBounds (I (332, 176, 30, 428));
-    outMeter.setBounds (I (878, 176, 30, 428));
-    graph.setBounds (I (368, 176, 504, 428));
+    // ---- live readouts and pitch graph
+    panels.add (R (222, 56, 348, 250));
+    lblIn.setBounds (I (230, 61, 58, 14));        valIn.setBounds (I (230, 76, 58, 22));
+    lblNote.setBounds (I (290, 61, 98, 14));      valNote.setBounds (I (290, 74, 98, 28));
+    lblCents.setBounds (I (390, 61, 74, 14));     valCents.setBounds (I (390, 76, 74, 22));
+    lblOut.setBounds (I (466, 61, 94, 14));       valOut.setBounds (I (466, 76, 94, 22));
+    valNote.setFont (Font (FontOptions (23.0f * s, Font::bold)));
+    valCents.setFont (Font (FontOptions (16.0f * s, Font::bold)));
+    valIn.setFont (Font (FontOptions (13.0f * s, Font::bold)));
+    valOut.setFont (Font (FontOptions (13.0f * s, Font::bold)));
+    inMeter.setBounds (I (230, 105, 18, 190));
+    graph.setBounds (I (250, 105, 292, 190));
+    outMeter.setBounds (I (544, 105, 18, 190));
 
-    // ---- right: output & formant (928..1228)
-    panels.add (R (928, 88, 300, 524));
-    hdrCharacter.setBounds (I (940, 94, 200, 20));
-    correctionButton.setBounds (I (944, 120, 268, 34));
-    knob (amount, 934, 162, 144, 140);  knob (mix, 1078, 162, 144, 140);
-    knob (humanize, 934, 306, 144, 140); knob (flex, 1078, 306, 144, 140);
-    lblFormant.setBounds (I (944, 456, 130, 16));
-    formantModeBox.setBounds (I (944, 476, 130, 30));
-    knob (formant, 1078, 452, 144, 150);
+    // ---- correction amount, character controls and formant mode
+    panels.add (R (578, 56, 214, 250));
+    hdrCharacter.setBounds (I (586, 59, 198, 16));
+    correctionButton.setBounds (I (586, 78, 198, 24));
+    knob (amount, 583, 105, 100, 68);       knob (mix, 685, 105, 100, 68);
+    knob (humanize, 583, 174, 100, 68);     knob (flex, 685, 174, 100, 68);
+    lblFormant.setBounds (I (685, 247, 99, 14));
+    formantModeBox.setBounds (I (685, 263, 99, 25));
+    knob (formant, 583, 243, 100, 56);
 
-    // ---- keyboard row (12..1228, 622..752)
-    panels.add (R (12, 622, 1216, 130));
-    keyboard.setBounds (I (20, 630, 1060, 116));
-    midiButton.setBounds (I (1092, 650, 126, 32));
-    resetScaleButton.setBounds (I (1092, 694, 126, 32));
+    // ---- scale keyboard and root buttons
+    panels.add (R (8, 312, 460, 114));
+    keyboard.setBounds (I (16, 316, 444, 82));
+    midiButton.setBounds (I (16, 399, 112, 23));
+    resetScaleButton.setBounds (I (336, 399, 124, 23));
 
-    // ---- bottom (762..888)
-    panels.add (R (12, 762, 290, 128));
-    hdrRange.setBounds (I (22, 766, 200, 18));
+    panels.add (R (476, 312, 316, 114));
+    hdrRoot.setBounds (I (484, 315, 300, 16));
+    for (int i = 0; i < rootButtons.size(); ++i)
+    {
+        const int col = i % 6, row = i / 6;
+        rootButtons[i]->setBounds (I (483 + col * 51, 334 + row * 27, 47, 24));
+    }
+
+    // ---- vocal range, reference, scale/monitor and key detection
+    panels.add (R (8, 432, 242, 60));
+    hdrRange.setBounds (I (15, 434, 226, 13));
     for (int i = 0; i < rangeButtons.size(); ++i)
     {
-        const int col = i % 3, row = i / 3;
-        rangeButtons[i]->setBounds (I (22 + col * 92, 788 + row * 33, 86, 28));
+        const int col = i % 4, row = i / 4;
+        rangeButtons[i]->setBounds (I (14 + col * 57, 448 + row * 21, 54, 19));
+        rangeButtons[i]->setTooltip (rangeNames()[i]);
     }
 
-    panels.add (R (310, 762, 120, 128));
-    hdrRef.setBounds (I (320, 766, 100, 18));
-    knob (a4, 314, 782, 112, 106);
+    panels.add (R (258, 432, 84, 60));
+    hdrRef.setBounds (I (265, 434, 70, 13));
+    a4.slider.setBounds (I (263, 448, 74, 42));
 
-    panels.add (R (438, 762, 290, 128));
-    hdrRoot.setBounds (I (448, 766, 100, 18));
-    for (int i = 0; i < 12; ++i)
-    {
-        const int col = i % 3, row = i / 3;
-        rootButtons[i]->setBounds (I (448 + col * 92, 788 + row * 25, 86, 22));
-    }
+    panels.add (R (350, 432, 150, 60));
+    hdrScale.setBounds (I (357, 434, 136, 12));
+    scaleBox.setBounds (I (357, 447, 136, 19));
+    lblMonitor.setBounds (I (357, 467, 136, 12));
+    monitorBox.setBounds (I (357, 479, 136, 13));
 
-    panels.add (R (736, 762, 180, 128));
-    hdrScale.setBounds (I (746, 766, 100, 18));
-    scaleBox.setBounds (I (746, 788, 160, 28));
-    lblMonitor.setBounds (I (746, 822, 160, 16));
-    monitorBox.setBounds (I (746, 840, 160, 28));
-
-    panels.add (R (924, 762, 304, 128));
-    hdrAutoKey.setBounds (I (934, 766, 100, 18));
-    listenButton.setBounds (I (1030, 766, 86, 24));
-    applyKeyButton.setBounds (I (1120, 766, 100, 24));
-    autoKeyResult.setBounds (I (934, 794, 286, 24));
-    autoKeyInfo.setBounds (I (934, 818, 290, 68));
+    panels.add (R (508, 432, 284, 60));
+    hdrAutoKey.setBounds (I (515, 434, 90, 14));
+    listenButton.setBounds (I (606, 433, 82, 20));
+    applyKeyButton.setBounds (I (692, 433, 92, 20));
+    autoKeyResult.setBounds (I (515, 453, 269, 17));
+    autoKeyResult.setFont (Font (FontOptions (12.0f * s, Font::bold)));
+    autoKeyInfo.setBounds (I (515, 470, 269, 20));
+    autoKeyInfo.setFont (Font (FontOptions (9.5f * s)));
 }
 

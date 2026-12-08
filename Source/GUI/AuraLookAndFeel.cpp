@@ -96,7 +96,7 @@ void AuraLookAndFeel::drawButtonBackground (Graphics& g, Button& b, const Colour
 
 Font AuraLookAndFeel::getTextButtonFont (TextButton&, int h)
 {
-    return Font (FontOptions (jmin (14.0f, (float) h * 0.42f), Font::bold));
+    return Font (FontOptions (jlimit (9.5f, 14.0f, (float) h * 0.52f), Font::bold));
 }
 
 void AuraLookAndFeel::drawComboBox (Graphics& g, int w, int h, bool, int, int, int, int, ComboBox& box)
@@ -116,7 +116,7 @@ void AuraLookAndFeel::drawComboBox (Graphics& g, int w, int h, bool, int, int, i
 
 Font AuraLookAndFeel::getComboBoxFont (ComboBox& box)
 {
-    return Font (FontOptions (jmin (16.0f, (float) box.getHeight() * 0.5f), Font::bold));
+    return Font (FontOptions (jlimit (10.0f, 16.0f, (float) box.getHeight() * 0.55f), Font::bold));
 }
 
 Font AuraLookAndFeel::getLabelFont (Label& l)

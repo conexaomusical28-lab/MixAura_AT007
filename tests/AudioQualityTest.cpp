@@ -149,7 +149,7 @@ int main()
     for (double sr : { 44100.0, 48000.0, 96000.0 })
     {
         const bool writeFiles = sr == 48000.0;
-        for (int block : { 64, 512, 2048 })
+        for (int block : { 64, 128, 256, 512, 1024 })
         {
             // ---- Male phrase in C major: slightly flat, very sharp, fast run, sustained with vibrato, breath gap
             std::vector<Note> male = {

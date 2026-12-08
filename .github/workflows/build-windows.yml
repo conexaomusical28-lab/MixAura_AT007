@@ -30,9 +30,11 @@ jobs:
         run: |
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip
           Expand-Archive pluginval.zip -DestinationPath pluginval
-          $PSNativeCommandUseErrorActionPreference = $false
-          .\pluginval\pluginval.exe --strictness-level 5 --validate-in-process --output-dir pluginval-logs --validate "build/AutoTune007_artefacts/Release/VST3/MIX AURA AUTO TUNE 007.vst3"
-          $pluginvalExitCode = $LASTEXITCODE
+          $pluginvalArguments = '--strictness-level 5 --validate-in-process --output-dir pluginval-logs --validate "build/AutoTune007_artefacts/Release/VST3/MIX AURA AUTO TUNE 007.vst3"'
+          $pluginvalProcess = Start-Process -FilePath ".\pluginval\pluginval.exe" -ArgumentList $pluginvalArguments -Wait -PassThru -NoNewWindow -RedirectStandardOutput "pluginval-stdout.txt" -RedirectStandardError "pluginval-stderr.txt"
+          Get-Content pluginval-stdout.txt
+          if (Test-Path pluginval-stderr.txt) { Get-Content pluginval-stderr.txt }
+          $pluginvalExitCode = $pluginvalProcess.ExitCode
           $validationLogs = Get-ChildItem -Path pluginval-logs -Filter "*.txt" -File
           if (-not $validationLogs) { throw "pluginval did not produce validation logs (exit code $pluginvalExitCode)." }
           $validationText = ($validationLogs | ForEach-Object { Get-Content -Raw $_.FullName }) -join "`n"

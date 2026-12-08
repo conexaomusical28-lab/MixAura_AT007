@@ -30,6 +30,7 @@ jobs:
         run: |
           Invoke-WebRequest https://github.com/Tracktion/pluginval/releases/download/v1.0.4/pluginval_Windows.zip -OutFile pluginval.zip
           Expand-Archive pluginval.zip -DestinationPath pluginval
+          $PSNativeCommandUseErrorActionPreference = $false
           .\pluginval\pluginval.exe --strictness-level 5 --validate-in-process --output-dir pluginval-logs --validate "build/AutoTune007_artefacts/Release/VST3/MIX AURA AUTO TUNE 007.vst3"
           $pluginvalExitCode = $LASTEXITCODE
           $validationLogs = Get-ChildItem -Path pluginval-logs -Filter "*.txt" -File

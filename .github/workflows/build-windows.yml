@@ -39,7 +39,7 @@ jobs:
             throw "pluginval validation did not report a clean SUCCESS (exit code $pluginvalExitCode)."
           }
           if ($pluginvalExitCode -ne 0) { Write-Warning "pluginval returned $pluginvalExitCode after its logs reported SUCCESS; all validation suites completed." }
-          $global:LASTEXITCODE = 0
+          $LASTEXITCODE = 0
 
       - name: Assemble install package
         shell: pwsh

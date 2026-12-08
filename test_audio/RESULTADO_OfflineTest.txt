@@ -1,0 +1,66 @@
+[PASS] Chromatic 228Hz -> A#3               sr= 44100 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  -0.0c latency=1809smp
+[PASS] C Major 228Hz -> A3                  sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] C Major male 105Hz -> A2             sr= 44100 in= 105.00Hz out= 110.00Hz expected= 110.00Hz err=  -0.0c latency=1809smp
+[PASS] C Major female 505Hz -> B4           sr= 44100 in= 505.00Hz out= 493.89Hz expected= 493.88Hz err=  +0.0c latency=1809smp
+[PASS] Retune 0ms 228Hz -> A3               sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] Bypass keeps 228Hz                   sr= 44100 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.0c latency=1809smp
+[PASS] A4=432 220Hz -> A3@432               sr= 44100 in= 220.00Hz out= 216.00Hz expected= 216.00Hz err=  -0.0c latency=1809smp
+[PASS] D Minor 228Hz -> A#3                 sr= 44100 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  -0.0c latency=1809smp
+[PASS] Allowed notes (only G) -> G3         sr= 44100 in= 228.00Hz out= 196.00Hz expected= 196.00Hz err=  -0.0c latency=1809smp
+[PASS] Humanize 100% + vibrato -> A3        sr= 44100 in= 228.00Hz out= 220.30Hz expected= 220.00Hz err=  +2.3c latency=1809smp
+[PASS] Eb Major 228Hz -> Bb3                sr= 44100 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  -0.0c latency=1809smp
+[PASS] Eb Minor 200Hz -> Ab3                sr= 44100 in= 200.00Hz out= 207.65Hz expected= 207.65Hz err=  +0.0c latency=1809smp
+[PASS] D Dorian 228Hz -> A3                 sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] Amount 50% 228Hz -> ~224Hz           sr= 44100 in= 228.00Hz out= 223.97Hz expected= 223.96Hz err=  +0.1c latency=1809smp
+[PASS] Formant +4st keeps pitch A3          sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] Monitor Original keeps 228Hz         sr= 44100 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.0c latency=1809smp
+[PASS] Gains + quiet input -> A3            sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] Range Tenor 228Hz -> A3              sr= 44100 in= 228.00Hz out= 220.01Hz expected= 220.00Hz err=  +0.1c latency=1809smp
+[PASS] Flex 100% near note 222Hz -> ~A3     sr= 44100 in= 222.00Hz out= 220.63Hz expected= 221.70Hz err=  -8.4c latency=1809smp
+[PASS] Flex 100% far bend 233Hz kept        sr= 44100 in= 233.08Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=1809smp
+[PASS] Chromatic 228Hz -> A#3               sr= 48000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=1968smp
+[PASS] C Major 228Hz -> A3                  sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=1968smp
+[PASS] C Major male 105Hz -> A2             sr= 48000 in= 105.00Hz out= 110.00Hz expected= 110.00Hz err=  +0.0c latency=1968smp
+[PASS] C Major female 505Hz -> B4           sr= 48000 in= 505.00Hz out= 493.89Hz expected= 493.88Hz err=  +0.0c latency=1968smp
+[PASS] Retune 0ms 228Hz -> A3               sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  -0.0c latency=1968smp
+[PASS] Bypass keeps 228Hz                   sr= 48000 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.1c latency=1968smp
+[PASS] A4=432 220Hz -> A3@432               sr= 48000 in= 220.00Hz out= 216.00Hz expected= 216.00Hz err=  -0.0c latency=1968smp
+[PASS] D Minor 228Hz -> A#3                 sr= 48000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=1968smp
+[PASS] Allowed notes (only G) -> G3         sr= 48000 in= 228.00Hz out= 196.00Hz expected= 196.00Hz err=  -0.0c latency=1968smp
+[PASS] Humanize 100% + vibrato -> A3        sr= 48000 in= 228.00Hz out= 220.30Hz expected= 220.00Hz err=  +2.3c latency=1968smp
+[PASS] Eb Major 228Hz -> Bb3                sr= 48000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=1968smp
+[PASS] Eb Minor 200Hz -> Ab3                sr= 48000 in= 200.00Hz out= 207.65Hz expected= 207.65Hz err=  -0.0c latency=1968smp
+[PASS] D Dorian 228Hz -> A3                 sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=1968smp
+[PASS] Amount 50% 228Hz -> ~224Hz           sr= 48000 in= 228.00Hz out= 223.97Hz expected= 223.96Hz err=  +0.1c latency=1968smp
+[PASS] Formant +4st keeps pitch A3          sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=1968smp
+[PASS] Monitor Original keeps 228Hz         sr= 48000 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.1c latency=1968smp
+[PASS] Gains + quiet input -> A3            sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=1968smp
+[PASS] Range Tenor 228Hz -> A3              sr= 48000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=1968smp
+[PASS] Flex 100% near note 222Hz -> ~A3     sr= 48000 in= 222.00Hz out= 220.63Hz expected= 221.70Hz err=  -8.4c latency=1968smp
+[PASS] Flex 100% far bend 233Hz kept        sr= 48000 in= 233.08Hz out= 233.09Hz expected= 233.08Hz err=  +0.1c latency=1968smp
+[PASS] Chromatic 228Hz -> A#3               sr= 96000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=3928smp
+[PASS] C Major 228Hz -> A3                  sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] C Major male 105Hz -> A2             sr= 96000 in= 105.00Hz out= 110.00Hz expected= 110.00Hz err=  +0.0c latency=3928smp
+[PASS] C Major female 505Hz -> B4           sr= 96000 in= 505.00Hz out= 493.89Hz expected= 493.88Hz err=  +0.0c latency=3928smp
+[PASS] Retune 0ms 228Hz -> A3               sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] Bypass keeps 228Hz                   sr= 96000 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.1c latency=3928smp
+[PASS] A4=432 220Hz -> A3@432               sr= 96000 in= 220.00Hz out= 216.00Hz expected= 216.00Hz err=  +0.0c latency=3928smp
+[PASS] D Minor 228Hz -> A#3                 sr= 96000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=3928smp
+[PASS] Allowed notes (only G) -> G3         sr= 96000 in= 228.00Hz out= 196.00Hz expected= 196.00Hz err=  +0.0c latency=3928smp
+[PASS] Humanize 100% + vibrato -> A3        sr= 96000 in= 228.00Hz out= 220.30Hz expected= 220.00Hz err=  +2.4c latency=3928smp
+[PASS] Eb Major 228Hz -> Bb3                sr= 96000 in= 228.00Hz out= 233.08Hz expected= 233.08Hz err=  +0.0c latency=3928smp
+[PASS] Eb Minor 200Hz -> Ab3                sr= 96000 in= 200.00Hz out= 207.64Hz expected= 207.65Hz err=  -0.0c latency=3928smp
+[PASS] D Dorian 228Hz -> A3                 sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] Amount 50% 228Hz -> ~224Hz           sr= 96000 in= 228.00Hz out= 223.97Hz expected= 223.96Hz err=  +0.1c latency=3928smp
+[PASS] Formant +4st keeps pitch A3          sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] Monitor Original keeps 228Hz         sr= 96000 in= 228.00Hz out= 228.01Hz expected= 228.00Hz err=  +0.1c latency=3928smp
+[PASS] Gains + quiet input -> A3            sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] Range Tenor 228Hz -> A3              sr= 96000 in= 228.00Hz out= 220.00Hz expected= 220.00Hz err=  +0.0c latency=3928smp
+[PASS] Flex 100% near note 222Hz -> ~A3     sr= 96000 in= 222.00Hz out= 220.63Hz expected= 221.70Hz err=  -8.4c latency=3928smp
+[PASS] Flex 100% far bend 233Hz kept        sr= 96000 in= 233.08Hz out= 233.09Hz expected= 233.08Hz err=  +0.1c latency=3928smp
+[PASS] Continuity after 30ms gap: min level ratio 0.83
+[PASS] Auto Key Eb major -> key=3 scale=1 conf=1.00
+[PASS] Auto Key little data flagged low confidence (conf=0.00)
+[PASS] Key detection A major triad -> key=9 scale=1
+
+ALL TESTS PASSED

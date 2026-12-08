@@ -1,0 +1,41 @@
+[PASS] Male phrase continuity sr=44100 blk=64         min level 0.57 @0.59s | max step out/in 0.95 @1.98s | peak 0.66
+[PASS] Male phrase continuity sr=44100 blk=512        min level 0.57 @0.59s | max step out/in 0.95 @1.98s | peak 0.66
+[PASS] Male phrase notes in C major sr=44100          errors: -0c +0c -3c -2c +17c -5c 
+[PASS] Male phrase continuity sr=44100 blk=2048       min level 0.57 @0.59s | max step out/in 0.95 @1.98s | peak 0.66
+[PASS] Female phrase Eb major (to Bb5) sr=44100       errors: -1c +3c +11c -11c +16c -5c 
+[PASS] Female phrase continuity sr=44100              min level 0.86 @0.40s | max step out/in 0.95 @1.65s | peak 0.44
+[PASS] Extreme note 84 Hz sr=44100                    err -0.0c
+[PASS] Extreme note 870 Hz sr=44100                   err +0.2c
+[PASS] Male phrase continuity sr=48000 blk=64         min level 0.56 @0.62s | max step out/in 0.96 @0.81s | peak 0.66
+[PASS] Male phrase continuity sr=48000 blk=512        min level 0.56 @0.62s | max step out/in 0.96 @0.81s | peak 0.66
+[PASS] Male phrase notes in C major sr=48000          errors: -0c +0c -6c -5c +13c -5c 
+[PASS] Male phrase continuity sr=48000 blk=2048       min level 0.56 @0.62s | max step out/in 0.96 @0.81s | peak 0.66
+[PASS] Female phrase Eb major (to Bb5) sr=48000       errors: +0c +2c -1c -10c +15c -6c 
+[PASS] Female phrase continuity sr=48000              min level 0.89 @0.62s | max step out/in 0.91 @0.04s | peak 0.44
+[PASS] Extreme note 84 Hz sr=48000                    err +0.0c
+[PASS] Extreme note 870 Hz sr=48000                   err +0.9c
+[PASS] Male phrase continuity sr=96000 blk=64         min level 0.55 @0.57s | max step out/in 0.79 @0.75s | peak 0.66
+[PASS] Male phrase continuity sr=96000 blk=512        min level 0.55 @0.57s | max step out/in 0.79 @0.75s | peak 0.66
+[PASS] Male phrase notes in C major sr=96000          errors: -0c -0c +3c -4c +7c -4c 
+[PASS] Male phrase continuity sr=96000 blk=2048       min level 0.55 @0.57s | max step out/in 0.79 @0.75s | peak 0.66
+[PASS] Female phrase Eb major (to Bb5) sr=96000       errors: -0c +1c +8c -11c +11c -7c 
+[PASS] Female phrase continuity sr=96000              min level 0.91 @0.51s | max step out/in 0.91 @1.82s | peak 0.44
+[PASS] Extreme note 84 Hz sr=96000                    err +0.0c
+[PASS] Extreme note 870 Hz sr=96000                   err +0.9c
+[PASS] All 12 notes (C..B, +35c) corrected            cents: +0 +0 -0 -0 -0 -0 +0 -0 -0 +0 +0 +0 
+[PASS] In-tune voice stays in tune (A3)               err +0.0c
+[PASS] Correction OFF passes voice                    out 57.62 (in 57.62)
+[PASS] Tolerance 30c leaves +16c note                 out 57.16 (in 57.16)
+[PASS] Tolerance 30c still fixes +62c note            err -0.0c
+[PASS] Vibrato OFF flattens / ON keeps / Depth scales spread in 27.9c | OFF 9.3c | ON100 28.3c | ON160 42.9c
+[PASS] Wide vibrato (70c) keeps the note centre       centre err +2.3c
+[PASS] Tolerance Time 250ms skips 120ms note          short note out 57.62 (in 57.62)
+[PASS] Mix 0% returns dry voice                       out 57.62
+[PASS] MIDI note G overrides scale                    err vs G3 -0.0c
+[PASS] Formant 'Follows Pitch' keeps correct pitch    err -0.0c
+[PASS] Breath noise passes cleanly                    level ratio 1.00
+[PASS] CPU load (stereo, 48 kHz)                      10 s stereo in 0.393 s -> 3.9% of one core | latency 41.0 ms
+[PASS] Auto Key: one long note is NOT reported as a key conf 0.000000
+[PASS] Auto Key: A minor material -> A minor          key 9 scale 2
+
+ALL AUDIO TESTS PASSED (WAV files in ./test_audio)
